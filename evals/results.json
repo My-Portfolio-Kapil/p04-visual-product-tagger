@@ -1,0 +1,402 @@
+{
+  "full": {
+    "baseline": {
+      "masterCategory": {
+        "accuracy": 0.4821689728878389,
+        "macro_f1": 0.10843769765970905,
+        "n": 8889
+      },
+      "subCategory": {
+        "accuracy": 0.34683316458544267,
+        "macro_f1": 0.01197756004320158,
+        "n": 8889
+      },
+      "articleType": {
+        "accuracy": 0.15907301158735515,
+        "macro_f1": 0.003865960003444915,
+        "n": 8889
+      },
+      "baseColour": {
+        "accuracy": 0.21350590883511536,
+        "macro_f1": 0.0076496253820780204,
+        "n": 8885
+      },
+      "baseColour (groups)": {
+        "accuracy": 0.21350590883511536,
+        "macro_f1": 0.025134483398256354,
+        "n": 8885
+      },
+      "gender": {
+        "accuracy": 0.5036562042974463,
+        "macro_f1": 0.13398174472542274,
+        "n": 8889
+      },
+      "usage": {
+        "accuracy": 0.7806729353121106,
+        "macro_f1": 0.12526130187410248,
+        "n": 8827
+      }
+    },
+    "zeroshot": {
+      "masterCategory": {
+        "accuracy": 0.690291371357858,
+        "macro_f1": 0.5251585222813727,
+        "n": 8889
+      },
+      "subCategory": {
+        "accuracy": 0.6727415907301159,
+        "macro_f1": 0.43400239794135753,
+        "n": 8889
+      },
+      "articleType": {
+        "accuracy": 0.6188547643154461,
+        "macro_f1": 0.5432757132419695,
+        "n": 8889
+      },
+      "baseColour": {
+        "accuracy": 0.43680360157568937,
+        "macro_f1": 0.19243954375441538,
+        "n": 8885
+      },
+      "baseColour (groups)": {
+        "accuracy": 0.622397298818233,
+        "macro_f1": 0.5682087625042264,
+        "n": 8885
+      },
+      "gender": {
+        "accuracy": 0.5065811677354033,
+        "macro_f1": 0.32490821021994476,
+        "n": 8889
+      },
+      "usage": {
+        "accuracy": 0.3466636456327178,
+        "macro_f1": 0.2933434932009245,
+        "n": 8827
+      }
+    },
+    "probe": {
+      "masterCategory": {
+        "accuracy": 0.9946000674991563,
+        "macro_f1": 0.7751210548150346,
+        "n": 8889
+      },
+      "subCategory": {
+        "accuracy": 0.9679379007762403,
+        "macro_f1": 0.7950155001040584,
+        "n": 8889
+      },
+      "articleType": {
+        "accuracy": 0.8969512881088987,
+        "macro_f1": 0.8192435618072134,
+        "n": 8889
+      },
+      "baseColour": {
+        "accuracy": 0.708947664603264,
+        "macro_f1": 0.35075589532440626,
+        "n": 8885
+      },
+      "baseColour (groups)": {
+        "accuracy": 0.7682611142374789,
+        "macro_f1": 0.7023787888723528,
+        "n": 8885
+      },
+      "gender": {
+        "accuracy": 0.9253009337383282,
+        "macro_f1": 0.8048702063171124,
+        "n": 8889
+      },
+      "usage": {
+        "accuracy": 0.914013821230316,
+        "macro_f1": 0.4789795694797549,
+        "n": 8827
+      }
+    }
+  },
+  "sample": {
+    "baseline": {
+      "masterCategory": {
+        "accuracy": 0.57,
+        "macro_f1": 0.14522292993630573,
+        "n": 200
+      },
+      "subCategory": {
+        "accuracy": 0.42,
+        "macro_f1": 0.02464788732394366,
+        "n": 200
+      },
+      "articleType": {
+        "accuracy": 0.185,
+        "macro_f1": 0.006787745367822418,
+        "n": 200
+      },
+      "baseColour": {
+        "accuracy": 0.2,
+        "macro_f1": 0.011904761904761904,
+        "n": 200
+      },
+      "baseColour (groups)": {
+        "accuracy": 0.2,
+        "macro_f1": 0.023809523809523808,
+        "n": 200
+      },
+      "gender": {
+        "accuracy": 0.45,
+        "macro_f1": 0.12413793103448276,
+        "n": 200
+      },
+      "usage": {
+        "accuracy": 0.755,
+        "macro_f1": 0.17207977207977207,
+        "n": 200
+      }
+    },
+    "zeroshot": {
+      "masterCategory": {
+        "accuracy": 0.74,
+        "macro_f1": 0.6165772412251285,
+        "n": 200
+      },
+      "subCategory": {
+        "accuracy": 0.66,
+        "macro_f1": 0.562729951392818,
+        "n": 200
+      },
+      "articleType": {
+        "accuracy": 0.625,
+        "macro_f1": 0.5311217043825739,
+        "n": 200
+      },
+      "baseColour": {
+        "accuracy": 0.385,
+        "macro_f1": 0.2472022335658011,
+        "n": 200
+      },
+      "baseColour (groups)": {
+        "accuracy": 0.59,
+        "macro_f1": 0.5259711736577408,
+        "n": 200
+      },
+      "gender": {
+        "accuracy": 0.605,
+        "macro_f1": 0.43514739229024946,
+        "n": 200
+      },
+      "usage": {
+        "accuracy": 0.365,
+        "macro_f1": 0.403917821985379,
+        "n": 200
+      }
+    },
+    "probe": {
+      "masterCategory": {
+        "accuracy": 0.985,
+        "macro_f1": 0.791186790505676,
+        "n": 200
+      },
+      "subCategory": {
+        "accuracy": 0.955,
+        "macro_f1": 0.8439046018135835,
+        "n": 200
+      },
+      "articleType": {
+        "accuracy": 0.89,
+        "macro_f1": 0.7877226609707427,
+        "n": 200
+      },
+      "baseColour": {
+        "accuracy": 0.68,
+        "macro_f1": 0.49711397814007274,
+        "n": 200
+      },
+      "baseColour (groups)": {
+        "accuracy": 0.74,
+        "macro_f1": 0.6553020390367275,
+        "n": 200
+      },
+      "gender": {
+        "accuracy": 0.93,
+        "macro_f1": 0.8165628672150411,
+        "n": 200
+      },
+      "usage": {
+        "accuracy": 0.92,
+        "macro_f1": 0.6945464229834549,
+        "n": 200
+      }
+    },
+    "gemini": {
+      "masterCategory": {
+        "accuracy": 0.97,
+        "macro_f1": 0.7816412252842946,
+        "n": 200
+      },
+      "subCategory": {
+        "accuracy": 0.905,
+        "macro_f1": 0.7977374959736924,
+        "n": 200
+      },
+      "articleType": {
+        "accuracy": 0.87,
+        "macro_f1": 0.7420191830374897,
+        "n": 200
+      },
+      "baseColour": {
+        "accuracy": 0.565,
+        "macro_f1": 0.3715020402055561,
+        "n": 200
+      },
+      "baseColour (groups)": {
+        "accuracy": 0.665,
+        "macro_f1": 0.5893540368477712,
+        "n": 200
+      },
+      "gender": {
+        "accuracy": 0.945,
+        "macro_f1": 0.8627456889335342,
+        "n": 200
+      },
+      "usage": {
+        "accuracy": 0.875,
+        "macro_f1": 0.6435808173513091,
+        "n": 200
+      }
+    }
+  },
+  "n_test": 8889,
+  "n_sample": 200,
+  "seconds_per_image": {
+    "baseline": 0.0,
+    "zeroshot": 0.0217717916239053,
+    "probe": 0.0217717916239053,
+    "probe_mps": 0.01140668778680265,
+    "gemini": 2.22
+  },
+  "confusions": {
+    "colour": [
+      [
+        "Navy Blue",
+        "Blue",
+        "96"
+      ],
+      [
+        "Grey",
+        "Black",
+        "79"
+      ],
+      [
+        "Blue",
+        "Navy Blue",
+        "60"
+      ],
+      [
+        "Navy Blue",
+        "Black",
+        "59"
+      ],
+      [
+        "Black",
+        "Grey",
+        "58"
+      ],
+      [
+        "Brown",
+        "Black",
+        "58"
+      ],
+      [
+        "Maroon",
+        "Red",
+        "46"
+      ],
+      [
+        "Silver",
+        "White",
+        "41"
+      ]
+    ],
+    "colour_groups": [
+      [
+        "Blue",
+        "Black",
+        "96"
+      ],
+      [
+        "Grey",
+        "Black",
+        "95"
+      ],
+      [
+        "Black",
+        "Grey",
+        "62"
+      ],
+      [
+        "Brown",
+        "Black",
+        "61"
+      ],
+      [
+        "Black",
+        "Blue",
+        "58"
+      ],
+      [
+        "Metallic",
+        "White",
+        "57"
+      ],
+      [
+        "White",
+        "Blue",
+        "46"
+      ],
+      [
+        "Grey",
+        "White",
+        "40"
+      ]
+    ],
+    "subCategory": [
+      [
+        "Dress",
+        "Topwear",
+        "31"
+      ],
+      [
+        "Innerwear",
+        "Topwear",
+        "18"
+      ],
+      [
+        "Sandal",
+        "Shoes",
+        "18"
+      ],
+      [
+        "Loungewear and Nightwear",
+        "Bottomwear",
+        "13"
+      ],
+      [
+        "Topwear",
+        "Dress",
+        "13"
+      ],
+      [
+        "Free Gifts",
+        "Watches",
+        "12"
+      ],
+      [
+        "Sandal",
+        "Flip Flops",
+        "11"
+      ],
+      [
+        "Flip Flops",
+        "Shoes",
+        "10"
+      ]
+    ]
+  }
+}

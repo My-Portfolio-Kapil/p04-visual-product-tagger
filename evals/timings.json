@@ -1,0 +1,17 @@
+{
+  "embed_all_images": {
+    "device": "mps",
+    "images": 44441,
+    "seconds": 301.0,
+    "seconds_per_image_batched": 0.006773591872736966
+  },
+  "single_image_mps": {
+    "median_s": 0.01140668778680265,
+    "max_s": 0.025664040818810463
+  },
+  "single_image_cpu": {
+    "median_s": 0.0217717916239053,
+    "max_s": 0.06129816733300686
+  },
+  "threads": 4
+}
