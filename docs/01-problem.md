@@ -15,14 +15,14 @@ Rules can't read a photo. A vision model can: CLIP can match an image to categor
 
 ## What v1 does
 1. Upload a product photo.
-2. The model predicts the tags (category, colour, gender, season, usage), each with a confidence.
+2. The model predicts the tags, each with a confidence: category at three levels (masterCategory, subCategory, articleType; article types with fewer than 50 images are grouped as "Other"), colour, gender and usage.
 3. Items with a low-confidence tag are flagged for human review; the rest can go live as tagged.
 
 ## Success metrics
 | Metric | Target | How measured |
 |---|---|---|
-| Category accuracy | ≥ 90% | Held-out test set (P4-06) |
-| Colour accuracy | ≥ 80% | Held-out test set (P4-06) |
+| Category accuracy | ≥ 90% (subCategory) | Held-out test set (P4-06) |
+| Colour accuracy | ≥ 80% on merged colour groups (e.g. Navy Blue, Teal → Blue); exact colour reported too | Held-out test set (P4-06) |
 | Speed | < 2 s per image | Timed in the app |
 | Cost | €0 | Open models and free tiers only (Hugging Face Spaces, Gemini free tier) |
 | Human review | A clear % of items flagged for review, at the chosen threshold | Threshold analysis (P4-07) |
@@ -30,5 +30,6 @@ Rules can't read a photo. A vision model can: CLIP can match an image to categor
 ## Out of scope (v1)
 - Writing product descriptions or titles
 - Bulk upload or a connection to a shop backend / PIM
-- Tags beyond the five above (material, pattern, fit)
+- Season: it reflects when an item was catalogued, not what it looks like (e.g. 98% of personal care items are "Spring"), so it can't be predicted from the photo. See [data card](data-card.md)
+- Other tags (material, pattern, fit)
 - Retraining from reviewers' corrections
