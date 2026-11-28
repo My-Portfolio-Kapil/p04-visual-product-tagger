@@ -1,19 +1,34 @@
-# Problem statement
+# Problem statement: Visual Product Tagger
+
+**PM:** Kapil · **Sprint:** 4
 
 ## User
-Who exactly? One primary persona.
+A catalogue or content manager at a fashion e-commerce company.
 
 ## Pain
-What do they do today, and what does it cost them (time, money, missed revenue)?
+- Every new product has to be tagged by hand from its photo: category, colour, gender, season and usage (e.g. casual, sports, formal).
+- It is slow: thousands of new items per season, each tagged one by one.
+- It is inconsistent: different people tag the same item differently ("navy" vs. "blue", "top" vs. "t-shirt"). Bad tags break filters and search, so customers don't find products.
 
-## Why now / why AI
-What can an AI do here that a rule or a template can't?
+## Why AI
+Rules can't read a photo. A vision model can: CLIP can match an image to category and colour names with no training, and a small classifier trained on CLIP features can learn the shop's own tag set. The model also returns a confidence, so the team only checks the items it is unsure about instead of every item.
+
+## What v1 does
+1. Upload a product photo.
+2. The model predicts the tags (category, colour, gender, season, usage), each with a confidence.
+3. Items with a low-confidence tag are flagged for human review; the rest can go live as tagged.
 
 ## Success metrics
 | Metric | Target | How measured |
 |---|---|---|
-| Quality | | evals |
-| Speed | | |
-| Cost per task | €0 (free tier) | |
+| Category accuracy | ≥ 90% | Held-out test set (P4-06) |
+| Colour accuracy | ≥ 80% | Held-out test set (P4-06) |
+| Speed | < 2 s per image | Timed in the app |
+| Cost | €0 | Open models and free tiers only (Hugging Face Spaces, Gemini free tier) |
+| Human review | A clear % of items flagged for review, at the chosen threshold | Threshold analysis (P4-07) |
 
 ## Out of scope (v1)
+- Writing product descriptions or titles
+- Bulk upload or a connection to a shop backend / PIM
+- Tags beyond the five above (material, pattern, fit)
+- Retraining from reviewers' corrections
