@@ -1,0 +1,12 @@
+{
+  "target_accuracy": 0.95,
+  "colour_judged_on": "groups",
+  "thresholds": {
+    "masterCategory": 0.0,
+    "subCategory": 0.0,
+    "articleType": 0.64,
+    "baseColour": 0.86,
+    "gender": 0.63,
+    "usage": 0.75
+  }
+}

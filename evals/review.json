@@ -1,0 +1,50 @@
+{
+  "masterCategory": {
+    "threshold": 0.0,
+    "auto_accepted": 1.0,
+    "accuracy_auto_accepted": 0.9946000674991563,
+    "human_review": 0.0,
+    "accuracy_all": 0.9946000674991563
+  },
+  "subCategory": {
+    "threshold": 0.0,
+    "auto_accepted": 1.0,
+    "accuracy_auto_accepted": 0.9679379007762403,
+    "human_review": 0.0,
+    "accuracy_all": 0.9679379007762403
+  },
+  "articleType": {
+    "threshold": 0.64,
+    "auto_accepted": 0.8818764765440432,
+    "accuracy_auto_accepted": 0.9457839010077816,
+    "human_review": 0.11812352345595678,
+    "accuracy_all": 0.8969512881088987
+  },
+  "baseColour": {
+    "threshold": 0.86,
+    "auto_accepted": 0.4867814152323096,
+    "accuracy_auto_accepted": 0.9378034682080925,
+    "human_review": 0.5132185847676904,
+    "accuracy_all": 0.7712999437253798
+  },
+  "gender": {
+    "threshold": 0.63,
+    "auto_accepted": 0.9346383170210373,
+    "accuracy_auto_accepted": 0.9534183919114106,
+    "human_review": 0.06536168297896272,
+    "accuracy_all": 0.9253009337383282
+  },
+  "usage": {
+    "threshold": 0.75,
+    "auto_accepted": 0.8920013499831252,
+    "accuracy_auto_accepted": 0.9513218098627352,
+    "human_review": 0.10799865001687481,
+    "accuracy_all": 0.914013821230316
+  },
+  "products": {
+    "fully_auto": 0.3532455844301946,
+    "fully_auto_all_tags_right": 0.814968152866242,
+    "needs_review": 0.6467544155698054,
+    "n_test": 8889
+  }
+}

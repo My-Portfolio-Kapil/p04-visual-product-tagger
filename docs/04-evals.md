@@ -66,7 +66,7 @@ Speed is one uploaded image → all 6 tags, median of 30 images, after the model
 | Colour ≥ 80% on groups | ❌ **76.8%** (exact colour 70.9%) |
 | < 2 s per image | ✅ 0.02 s on CPU |
 | €0 | ✅ |
-| Human review % | Pending (P4-07) |
+| Human review % | ✅ Measured: 35.3% of products fully automatic, 64.7% need a human for ≥ 1 tag, mostly colour (P4-07) |
 
 ## Findings
 1. **Training a small classifier on CLIP features (B) wins almost everywhere.** It beats Gemini on 6 of 7 rows of the 200-image sample. Gemini is only slightly better on gender (94.5% vs. 93.0%, i.e. 3 images). B learns *this shop's* conventions: what it calls "Topwear" vs. "Dress", or "Navy Blue" vs. "Blue". General models can't know those.
@@ -81,7 +81,41 @@ Speed is one uploaded image → all 6 tags, median of 30 images, after the model
 5. **High accuracy, lower macro-F1.** masterCategory is 99.5% accurate but macro-F1 is 0.78, because tiny classes such as Free Items (105 products), Sporting Goods (25) and Home (1) are mostly wrong. The same holds for usage (91.4%, macro-F1 0.48): Smart Casual, Party and Travel are rare. Accuracy alone hides this.
 6. **Gemini is slow and unpredictable on the free tier.** Median 2.2 s is close to the 2 s bar, but the mean is 8.1 s and the worst call took 148 s. It also returned 503 "overloaded" errors, as in P3.
 
+## Human-review threshold (P4-07)
+**Method** (`scripts/review_threshold.py`):
+- The training data is split again: classifiers are trained on 80% of train, and the other 20% (7,111 products) is used for validation.
+- Per tag, we pick the **lowest confidence threshold where predictions at or above it are ≥ 95% accurate on the validation set**. Thresholds are on a 0.01 grid.
+- Colour is judged on merged groups, with each group's summed probability as its confidence.
+- The thresholds are then applied, unchanged, to the 8,889 test products with the production classifiers (trained on all of train).
+
+| Tag | Threshold | Auto-accepted | Accuracy of auto-accepted | Sent to human review |
+|---|---|---|---|---|
+| masterCategory | 0.00 | 100% | 99.5% | 0% |
+| subCategory | 0.00 | 100% | 96.8% | 0% |
+| articleType | 0.64 | 88.2% | 94.6% | 11.8% |
+| colour (groups) | 0.86 | 48.7% | 93.8% | **51.3%** |
+| gender | 0.63 | 93.5% | 95.3% | 6.5% |
+| usage | 0.75 | 89.2% | 95.1% | 10.8% |
+
+**Per product (all 6 tags):**
+- **35.3% of products need no human at all**, i.e. every tag is auto-accepted. 81.5% of these have all 6 tags right.
+- **64.7% need a human for at least one tag.** On average a product has 0.8 tags to check:
+
+| Tags to check per product | 0 | 1 | 2 | 3+ |
+|---|---|---|---|---|
+| Share of products | 35.3% | 50.6% | 12.3% | 1.7% |
+
+**Findings**
+1. **Colour drives the review load.** It sends 51% of products to review on its own. Without colour, 74.6% of products would be fully automatic. 39.3% of products are reviewed *only* for their colour.
+2. **Category needs no review:** subCategory and masterCategory are above 95% at any confidence.
+3. **Two tags land just below 95% on test:** colour 93.8% and articleType 94.6%. Their thresholds were chosen on validation with a model trained on less data, so expect ~1 pp less on new data. Picking the threshold with a safety margin (e.g. 96% on validation) would fix this, at the cost of more review.
+4. **95% per tag is not 95% per product.** Errors add up across 6 tags: only 81.5% of the fully automatic products have every tag right. If a product must be fully right, the per-tag bar has to be higher.
+5. Colour accuracy over *all* products is 77.1% here vs. 76.8% in the main results, because grouping the probabilities (rather than mapping the single best exact colour to its group) is slightly better.
+
+See [coverage_vs_accuracy.png](figures/coverage_vs_accuracy.png): each point on a line is one threshold; the dot is the chosen one.
+
 ## Results log
 | Date | Model / version | Score | Notes |
 |---|---|---|---|
 | 2026-11-28 | Baseline, A, B (C = 10) on 8,889 test images; C on 200 | See tables above | B chosen ([ADR-001](decisions/ADR-001-clip-plus-classifier.md)). Colour 76.8% on groups misses the 80% target |
+| 2026-11-28 | B + per-tag thresholds (≥ 95% on validation) | 35.3% of products fully automatic | Colour sends 51% to review. Colour 93.8% and articleType 94.6% on test, just under 95% ([ADR-002](decisions/ADR-002-human-review-threshold.md)) |
