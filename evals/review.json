@@ -14,17 +14,17 @@
     "accuracy_all": 0.9679379007762403
   },
   "articleType": {
-    "threshold": 0.64,
-    "auto_accepted": 0.8818764765440432,
-    "accuracy_auto_accepted": 0.9457839010077816,
-    "human_review": 0.11812352345595678,
+    "threshold": 0.71,
+    "auto_accepted": 0.8436269546630667,
+    "accuracy_auto_accepted": 0.9574609947993066,
+    "human_review": 0.1563730453369333,
     "accuracy_all": 0.8969512881088987
   },
   "baseColour": {
-    "threshold": 0.86,
-    "auto_accepted": 0.4867814152323096,
-    "accuracy_auto_accepted": 0.9378034682080925,
-    "human_review": 0.5132185847676904,
+    "threshold": 0.89,
+    "auto_accepted": 0.42996962537968275,
+    "accuracy_auto_accepted": 0.9486910994764398,
+    "human_review": 0.5700303746203172,
     "accuracy_all": 0.7712999437253798
   },
   "gender": {
@@ -42,9 +42,9 @@
     "accuracy_all": 0.914013821230316
   },
   "products": {
-    "fully_auto": 0.3532455844301946,
-    "fully_auto_all_tags_right": 0.814968152866242,
-    "needs_review": 0.6467544155698054,
+    "fully_auto": 0.30138373270334123,
+    "fully_auto_all_tags_right": 0.8312803284807764,
+    "needs_review": 0.6986162672966587,
     "n_test": 8889
   }
 }
