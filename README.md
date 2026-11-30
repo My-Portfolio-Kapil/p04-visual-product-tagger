@@ -2,7 +2,7 @@
 
 > For catalogue managers at fashion e-commerce companies: upload a product photo, get its category, colour, gender and usage tags with confidence, and see which tags need a human check.
 
-**Live demo:** <link> · **PM:** <name>
+**Live demo:** [huggingface.co/spaces/kapilbabel/visual-product-tagger](https://huggingface.co/spaces/kapilbabel/visual-product-tagger) · **PM:** <name>
 
 ## The problem
 2–3 sentences. Who hurts, how much, why now.
