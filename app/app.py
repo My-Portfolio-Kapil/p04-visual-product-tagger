@@ -2,7 +2,6 @@
 
 Run: streamlit run app/app.py
 """
-import json
 import sys
 import time
 from pathlib import Path
@@ -12,13 +11,11 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from app import clip_model  # noqa: E402
+from app.report import NAMES, about_markdown, label_text, summary  # noqa: E402
 from app.tagger import load_classifiers, tag_image  # noqa: E402
-from app.tags import ROOT, TAGS  # noqa: E402
+from app.tags import ROOT  # noqa: E402
 
 EXAMPLES = ROOT / "app" / "examples"
-EVALS = ROOT / "evals"
-NAMES = {"masterCategory": "Category", "subCategory": "Subcategory", "articleType": "Article type",
-         "baseColour": "Colour", "gender": "Gender", "usage": "Usage"}
 
 
 @st.cache_resource(show_spinner="Loading the CLIP model (first start only)…")
@@ -28,17 +25,8 @@ def load_models():
     return model, preprocess, dev, probes, thresholds
 
 
-def label_text(row):
-    if row["tag"] == "articleType" and row["label"] == "Other":
-        return "Other (rare type)"
-    if row["shade"]:
-        return f"{row['label']} (shade: {row['shade']})"
-    return row["label"]
-
-
 def show_tags(rows, seconds):
-    auto = sum(r["auto"] for r in rows)
-    st.subheader(f"{auto} of {len(rows)} tags auto-tagged")
+    st.subheader(summary(rows))
     st.caption(f"Tagged in {seconds:.2f} s. A tag is auto-tagged when its confidence is at or above its "
                "threshold; below it, a person should check it.")
     for r in rows:
@@ -55,30 +43,7 @@ def show_tags(rows, seconds):
 
 def about():
     with st.expander("About: how accurate is it?"):
-        results = json.loads((EVALS / "results.json").read_text())["full"]["probe"]
-        review = json.loads((EVALS / "review.json").read_text())
-        st.markdown(
-            "CLIP ViT-B-32 image embeddings plus one logistic-regression classifier per tag, trained on "
-            "35,552 catalogue photos from the [Fashion Product Images](https://www.kaggle.com/datasets/"
-            "paramaggarwal/fashion-product-images-small) dataset (Myntra). Tested on 8,889 held-out products.")
-        rows = ["| Tag | Accuracy (all products) | Threshold | Auto-tagged | Accuracy when auto-tagged | Needs review |",
-                "|---|---|---|---|---|---|"]
-        for tag in TAGS:
-            acc = results["baseColour (groups)" if tag == "baseColour" else tag]["accuracy"]
-            r = review[tag]
-            rows.append(f"| {NAMES[tag]}{' (groups)' if tag == 'baseColour' else ''} | {acc:.1%} | "
-                        f"{r['threshold']:.2f} | {r['auto_accepted']:.1%} | {r['accuracy_auto_accepted']:.1%} | "
-                        f"{r['human_review']:.1%} |")
-        st.markdown("\n".join(rows))
-        p = review["products"]
-        st.markdown(
-            f"- **{p['fully_auto']:.0%} of products need no human at all**; the rest need at least one tag "
-            "checked, mostly colour.\n"
-            "- Colour is shown as a group (e.g. Navy Blue → Blue), because exact shades are only 71% right.\n"
-            "- Trained on small 60 × 80 px catalogue photos of an Indian fashion shop. Photos that look very "
-            "different (lifestyle shots, drawings, other product types) can be tagged wrongly with high "
-            "confidence.\n"
-            "- The example images are simple drawings made for this demo, not catalogue photos.")
+        st.markdown(about_markdown())
 
 
 def main():
