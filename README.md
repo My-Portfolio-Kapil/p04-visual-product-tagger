@@ -1,14 +1,3 @@
----
-title: Visual Product Tagger
-emoji: 🏷️
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 8501
-pinned: false
-short_description: Tag fashion product photos, flag unsure tags for review
----
-
 # Visual Product Tagger
 
 > For catalogue managers at fashion e-commerce companies: upload a product photo, get its category, colour, gender and usage tags with confidence, and see which tags need a human check.

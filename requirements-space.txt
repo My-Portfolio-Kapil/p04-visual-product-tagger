@@ -1,11 +1,12 @@
-# What the app needs at runtime (Hugging Face Space). requirements.txt has the full dev set.
+# Runtime packages for the Hugging Face ZeroGPU Space (Gradio itself comes from
+# sdk_version in the Space README; `spaces` is preinstalled on ZeroGPU).
+# torch 2.13 is the newest version on the ZeroGPU supported list.
 # scikit-learn is pinned to the version that saved models/probe.joblib.
-torch==2.15.0
-torchvision==0.29.2
+torch==2.13.0
+torchvision==0.28.0
 open_clip_torch==4.2.2
 scikit-learn==1.9.1
 numpy==2.5.5
 pandas==3.1.1
 pillow==13.0.0
 joblib==1.6.0
-streamlit==1.67.0
