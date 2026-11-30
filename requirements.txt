@@ -12,3 +12,4 @@ kaggle>=2.2
 pytest>=9.2
 streamlit>=1.67
 huggingface_hub>=2.5
+gradio==6.32.0
